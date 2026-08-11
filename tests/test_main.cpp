@@ -12,6 +12,7 @@
 #include "strategies/dfs.hpp"
 #include "strategies/backtracking.hpp"
 #include "strategies/ucs.hpp"
+#include "problems/nqueens.hpp"
 
 // ── Node tests ────────────────────────────────────────────────────────────────
 
@@ -309,6 +310,17 @@ static void test_ucs_no_solution() {
     CHECK(!UCS<int>{}.solve(tree, prob).has_value());
 }
 
+// ── N-Queens integration test ─────────────────────────────────────────────────
+
+static void test_nqueens_4_backtracking() {
+    NQueensProblem prob(4);
+    Tree<std::vector<int>> tree(prob.initial_state());
+    auto result = Backtracking<std::vector<int>>{}.solve(tree, prob);
+    CHECK(result.has_value());
+    CHECK(static_cast<int>(result->back()->state().size()) == 4);
+    CHECK(prob.is_goal(result->back()->state()));
+}
+
 int main() {
     RUN_TEST(test_node_root);
     RUN_TEST(test_node_child);
@@ -341,6 +353,8 @@ int main() {
     RUN_TEST(test_ucs_picks_minimum_cost_path);
     RUN_TEST(test_ucs_cost_to_goal);
     RUN_TEST(test_ucs_no_solution);
+
+    RUN_TEST(test_nqueens_4_backtracking);
 
     return TEST_RESULTS();
 }
