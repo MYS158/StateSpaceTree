@@ -1,4 +1,6 @@
 #include "console.hpp"
+#include "engine.hpp"
+#include "problems/nqueens.hpp"
 #include <algorithm>
 #include <cstring>
 #include <iostream>
@@ -38,12 +40,35 @@ static std::string prompt_menu(const char* title, const std::vector<Entry>& item
     return items[static_cast<std::size_t>(choice - 1)].first;
 }
 
-/// Stub dispatcher — prints resolved selection; wired to engine in a later sprint.
 static void dispatch(const std::string& problem, const std::string& strategy) {
-    std::cout << "\n"
-              << ansi::bold << "Problem:  " << ansi::reset << problem  << "\n"
-              << ansi::bold << "Strategy: " << ansi::reset << strategy << "\n"
-              << ansi::yellow << "(engine integration pending)" << ansi::reset << "\n";
+    if (problem == "nqueens") {
+        if (strategy == "ucs") {
+            std::cerr << ansi::red
+                      << "UCS requires edge costs; N-Queens is unweighted. "
+                         "Use backtracking, dfs, or bfs.\n"
+                      << ansi::reset;
+            return;
+        }
+        NQueensProblem prob(8);
+        Tree<std::vector<int>> tree(prob.initial_state());
+        std::optional<std::vector<Node<std::vector<int>>*>> result;
+        if (strategy == "backtracking")
+            result = Backtracking<std::vector<int>>{}.solve(tree, prob);
+        else if (strategy == "dfs")
+            result = DFS<std::vector<int>>{}.solve(tree, prob);
+        else if (strategy == "bfs")
+            result = BFS<std::vector<int>>{}.solve(tree, prob);
+        if (result) {
+            std::cout << ansi::green << "Solution found in "
+                      << (result->size() - 1) << " steps.\n\n"
+                      << ansi::reset << result->back()->state() << '\n';
+        } else {
+            std::cout << ansi::red << "No solution found.\n" << ansi::reset;
+        }
+    } else {
+        std::cout << ansi::yellow << "Problem '" << problem
+                  << "' not yet implemented.\n" << ansi::reset;
+    }
 }
 
 int main(int argc, char* argv[]) {
