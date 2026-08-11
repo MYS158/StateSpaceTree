@@ -1,4 +1,5 @@
 #include "console.hpp"
+#include "visualize.hpp"
 #include "engine.hpp"
 #include "problems/nqueens.hpp"
 #include <algorithm>
@@ -65,8 +66,8 @@ static void dispatch(const std::string& problem, const std::string& strategy) {
         }
         if (result) {
             std::cout << ansi::green << "Solution found in "
-                      << (result->size() - 1) << " steps.\n\n"
-                      << ansi::reset << result->back()->state() << '\n';
+                      << (result->size() - 1) << " steps.\n\n" << ansi::reset;
+            print_path(*result, tree.cost_to(result->back()));
         } else {
             std::cout << ansi::red << "No solution found.\n" << ansi::reset;
         }
