@@ -63,16 +63,15 @@ void print_path(const std::vector<Node<State, Weight>*>& path,
                 std::optional<Weight> total_cost = std::nullopt,
                 std::ostream& os = std::cout) {
     for (std::size_t i = 0; i < path.size(); ++i) {
-        std::string indent(i * 2, ' ');
-        os << indent << ansi::bold << "[" << i << "] " << ansi::reset
+        os << ansi::bold << '[' << i << "] " << ansi::reset
            << path[i]->state() << '\n';
         if (i + 1 < path.size()) {
             if (path[i + 1]->cost().has_value())
-                os << indent << "  " << ansi::yellow
+                os << "    " << ansi::yellow
                    << "\xE2\x86\x93 (" << *path[i + 1]->cost() << ")"
                    << ansi::reset << '\n';
             else
-                os << indent << "  " << ansi::yellow << "\xE2\x86\x93"
+                os << "    " << ansi::yellow << "\xE2\x86\x93"
                    << ansi::reset << '\n';
         }
     }

@@ -68,6 +68,8 @@ static void dispatch(const std::string& problem, const std::string& strategy) {
             std::cout << ansi::green << "Solution found in "
                       << (result->size() - 1) << " steps.\n\n" << ansi::reset;
             print_path(*result, tree.cost_to(result->back()));
+            std::cout << '\n' << ansi::bold << "Solution board:\n\n" << ansi::reset;
+            print_nqueens_board(result->back()->state());
             std::cout << '\n'
                       << ansi::bold << "State-space tree"
                       << ansi::reset
