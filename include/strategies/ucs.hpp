@@ -7,6 +7,7 @@
 #include "../search_strategy.hpp"
 
 /// Uniform-cost search — expands lowest-cost node first; optimal for weighted trees.
+/// Assumes acyclic state space; cyclic successor functions cause unbounded expansion.
 template <typename State, typename Weight = double>
 class UCS : public SearchStrategy<State, Weight> {
 public:

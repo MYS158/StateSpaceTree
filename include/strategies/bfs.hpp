@@ -4,6 +4,7 @@
 #include "../search_strategy.hpp"
 
 /// Breadth-first search — expands shallowest nodes first; optimal for unweighted trees.
+/// Assumes acyclic state space; cyclic successor functions cause unbounded expansion.
 template <typename State, typename Weight = double>
 class BFS : public SearchStrategy<State, Weight> {
 public:

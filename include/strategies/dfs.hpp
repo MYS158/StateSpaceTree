@@ -4,6 +4,7 @@
 #include "../search_strategy.hpp"
 
 /// Depth-first search — expands deepest nodes first; not guaranteed optimal.
+/// Assumes acyclic state space; cyclic successor functions cause unbounded expansion.
 template <typename State, typename Weight = double>
 class DFS : public SearchStrategy<State, Weight> {
 public:
