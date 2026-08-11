@@ -58,6 +58,11 @@ static void dispatch(const std::string& problem, const std::string& strategy) {
             result = DFS<std::vector<int>>{}.solve(tree, prob);
         else if (strategy == "bfs")
             result = BFS<std::vector<int>>{}.solve(tree, prob);
+        else {
+            std::cerr << ansi::red << "Strategy '" << strategy
+                      << "' not supported for nqueens.\n" << ansi::reset;
+            return;
+        }
         if (result) {
             std::cout << ansi::green << "Solution found in "
                       << (result->size() - 1) << " steps.\n\n"
