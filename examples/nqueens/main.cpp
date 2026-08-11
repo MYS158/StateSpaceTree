@@ -8,8 +8,8 @@ int main() {
     Backtracking<std::vector<int>> strategy;
     auto result = strategy.solve(tree, prob);
     if (result) {
-        std::cout << "8-Queens solution (" << (result->size() - 1) << " steps):\n\n"
-                  << result->back()->state() << '\n';
+        std::cout << "8-Queens solution (" << (result->size() - 1) << " steps):\n\n";
+        print_nqueens_board(result->back()->state());
     } else {
         std::cout << "No solution found.\n";
     }

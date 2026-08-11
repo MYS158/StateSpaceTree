@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cstdlib>
+#include <iostream>
 #include <ostream>
 #include <vector>
 #include "problem.hpp"
@@ -47,13 +48,26 @@ private:
     }
 };
 
-/// Prints the N-Queens board state as an ASCII grid (Q = queen, . = empty).
+/// Prints queen column positions as a compact inline list: [c0, c1, ...]; empty → [].
 inline std::ostream& operator<<(std::ostream& os, const std::vector<int>& queens) {
+    os << '[';
+    for (std::size_t i = 0; i < queens.size(); ++i) {
+        if (i > 0) os << ", ";
+        os << queens[i];
+    }
+    os << ']';
+    return os;
+}
+
+/// Prints the full N×N board as a spaced grid (Q = queen, . = empty).
+inline void print_nqueens_board(const std::vector<int>& queens,
+                                std::ostream& os = std::cout) {
     int n = static_cast<int>(queens.size());
     for (int r = 0; r < n; ++r) {
-        for (int c = 0; c < n; ++c)
+        for (int c = 0; c < n; ++c) {
+            if (c > 0) os << ' ';
             os << (queens[r] == c ? 'Q' : '.');
-        if (r + 1 < n) os << '\n';
+        }
+        os << '\n';
     }
-    return os;
 }
